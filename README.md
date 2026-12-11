@@ -87,42 +87,189 @@ Putting everything together to build and evaluate a trading agent.
 
 ## 🚀 Getting Started
 
-### 1. Clone the repository
+Complete this setup before Week 1. Each step has instructions for Windows, macOS, and Linux.
 
+### 1. Install Git
+ 
+**Windows:** Download the installer from https://git-scm.com/download/win and accept the default options. Use **Git Bash** or **PowerShell** for the commands below.
+ 
+**macOS:**
+ 
 ```bash
-git clone https://github.com/arushisboolied/Reinforcement-Learning-in-Trading.git
-cd Reinforcement-Learning-in-Trading
+xcode-select --install
 ```
-
-### 2. Create a virtual environment
-
+ 
+Or with Homebrew: `brew install git`
+ 
+**Linux (Debian/Ubuntu):**
+ 
 ```bash
-python -m venv .venv
+sudo apt update && sudo apt install git
 ```
-
-Activate it:
-
-**macOS / Linux**
+ 
+On Fedora, use `sudo dnf install git`.
+ 
+Check the install and set your identity:
+ 
 ```bash
-source .venv/bin/activate
+git --version
+git config --global user.name "Your Name"
+git config --global user.email "you@example.com"
 ```
-
-**Windows**
+ 
+You also need a free GitHub account: https://github.com/signup.
+ 
+### 2. Install Python
+ 
+Python 3.10 or newer is required.
+ 
+**Windows:** Download the installer from https://www.python.org/downloads/. On the first screen, tick **Add python.exe to PATH**, then click **Install Now**.
+ 
+**macOS:** Download the installer from https://www.python.org/downloads/macos/, or run `brew install python`.
+ 
+**Linux (Debian/Ubuntu):**
+ 
 ```bash
-.venv\Scripts\activate
+sudo apt update && sudo apt install python3 python3-pip python3-venv
 ```
-
-### 3. Install dependencies
-
+ 
+On Fedora, use `sudo dnf install python3 python3-pip`.
+ 
+Check the install:
+ 
 ```bash
+python --version
+```
+ 
+On macOS and Linux the command may be `python3`. If so, use `python3` and `pip3` wherever `python` and `pip` appear below.
+ 
+### 3. Get the course materials
+ 
+Fork this repository with the **Fork** button at the top right of the page, then clone your fork:
+ 
+```bash
+git clone https://github.com/<your-username>/<repo-name>.git
+cd <repo-name>
+```
+ 
+Add the original repository as `upstream` so you can receive each week's new content:
+ 
+```bash
+git remote add upstream https://github.com/arushisboolied/Reinforcement-Learning-in-Trading.git
+```
+ 
+If you prefer not to use Git, click **Code → Download ZIP** and extract it. You will need to download the ZIP again each week (this is a hassle isnt it).
+ 
+### 4. Create a virtual environment
+ 
+A virtual environment keeps this workshop's packages separate from the rest of your system. Run these from the repository folder.
+ 
+**Windows (PowerShell):**
+ 
+```powershell
+python -m venv venv
+venv\Scripts\Activate.ps1
+```
+ 
+If PowerShell blocks the script, run `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` once and try again.
+ 
+**Windows (Command Prompt):**
+ 
+```bat
+python -m venv venv
+venv\Scripts\activate.bat
+```
+ 
+**macOS and Linux:**
+ 
+```bash
+python3 -m venv venv
+source venv/bin/activate
+```
+ 
+Your prompt starts with `(venv)` when the environment is active. Activate it again each time you open a new terminal.
+ 
+### 5. Install the libraries
+ 
+With the environment active:
+ 
+```bash
+pip install --upgrade pip
 pip install -r requirements.txt
 ```
-
-### 4. Start exploring!
-
-Each week's directory contains its corresponding learning material, notebooks and exercises.
-
-Start with Week 1 and work your way through the modules!
+ 
+This installs NumPy, pandas, Matplotlib, yfinance, and Jupyter. To install them manually:
+ 
+```bash
+pip install numpy pandas matplotlib yfinance jupyter
+```
+ 
+### 6. Start Jupyter
+ 
+From the repository folder, with the environment active:
+ 
+```bash
+jupyter notebook
+```
+ 
+A browser tab opens with your files. Open any `.ipynb` file to begin. Stop the server with `Ctrl + C` in the terminal.
+ 
+### 7. Verify your setup
+ 
+Run this in a new notebook cell:
+ 
+```python
+import sys
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+import yfinance as yf
+ 
+print("Python:", sys.version.split()[0])
+print("NumPy:", np.__version__)
+print("pandas:", pd.__version__)
+ 
+data = yf.download("AAPL", period="1mo", progress=False)
+data["Close"].plot(title="AAPL, last month")
+plt.show()
+```
+ 
+If the versions print and a price chart appears, you are ready. The download needs an internet connection.
+ 
+### 8. Get new weekly content
+ 
+Each week's folder is added to the original repository. Bring it into your fork with:
+ 
+```bash
+git pull upstream main
+```
+ 
+Save your own work to your fork with:
+ 
+```bash
+git add .
+git commit -m "Week 1 assignment"
+git push origin main
+```
+ 
+Do your work inside the folder for the current week, for example `week1/`.
+ 
+### Troubleshooting
+ 
+**`python` is not recognized (Windows).** Python was not added to PATH. Rerun the installer, choose **Modify**, and enable the PATH option. Then open a new terminal.
+ 
+**`pip` is not recognized.** Use `python -m pip install ...` instead.
+ 
+**`python` does nothing or runs Python 2 (macOS, Linux).** Use `python3` and `pip3`.
+ 
+**`jupyter` is not recognized, or a notebook cannot import a package.** The virtual environment is not active. Close Jupyter, activate the environment (step 4), and start Jupyter again.
+ 
+**yfinance returns an empty table or an error.** Check your internet connection, then upgrade it with `pip install --upgrade yfinance`. Data requests are sometimes rate limited, so wait a minute and retry.
+ 
+**`git pull upstream main` reports a conflict.** You edited a file that was also changed upstream. Copy your version somewhere safe, run `git checkout -- <file>` to reset it, and pull again.
+ 
+If you are still stuck, dm us or message in the group about the issue :)
+ 
 
 ## 📊 The Final Showdown
 
