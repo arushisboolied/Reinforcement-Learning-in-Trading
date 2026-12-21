@@ -1,303 +1,83 @@
-# 📈 RL in Trading
-### Teaching Machines to Beat the Market 🤖
+# 🧠 Week 2 — Teaching Machines to Learn
 
-Ever wondered if you could teach a computer to trade stocks?
+### From Slot Machines to Smart Decisions 🎰
 
-Instead of hardcoding trading strategies, what if we let an agent learn from its mistakes, experiment with different decisions, and gradually figure out when to **Buy, Sell, or Hold**?
+Last week you got comfortable with Python, NumPy, Pandas and Matplotlib. This week we meet the idea at the heart of the whole workshop: **Reinforcement Learning**.
 
-Welcome to **RL in Trading** — a hands-on exploration of the intersection of Reinforcement Learning, Mathematics, Programming, and Finance.
+Instead of telling a machine what to do, we let it try things, see what happens, and learn from the rewards it receives. We start with the simplest version of this problem, the **Multi-Armed Bandit**.
 
-Over this workshop, we'll go from Python fundamentals and the basics of Reinforcement Learning to building our very own trading agent using **Tabular Q-Learning**.
+## 🎯 Goals for the Week
 
-## 🎯 The End Goal
+By the end of this week, you should be able to:
 
-We'll eventually build an autonomous trading agent that learns to make trading decisions using historical stock market data.
+- Explain what an **agent**, **environment**, **action** and **reward** are.
+- Describe the **exploration vs exploitation** trade-off in your own words.
+- Understand the **Multi-Armed Bandit** problem.
+- Implement the **greedy** and **ε-greedy** algorithms from scratch.
+- Compare the two algorithms and explain why one performs better than the other.
 
-Our agent will:
-- Observe market conditions through features derived from historical price data.
-- Choose between three actions: **Buy, Sell, or Hold**.
-- Receive rewards based on its trading decisions.
-- Learn through trial and error using Q-Learning.
-- Be evaluated on unseen market data and compared against a simple Buy-and-Hold strategy.
+## 🗺️ The Plan
 
-Will our agent outperform simply buying a stock and holding onto it? Let's find out!
+### Step 1 — Watch the Introduction 🎥
 
-## 🗺️ The Roadmap
+Start with a short introduction to Reinforcement Learning:
 
-The workshop is divided into four modules, each building upon the previous one.
+📺 **[Introduction to Reinforcement Learning (YouTube)](https://www.youtube.com/watch?v=sGuiWX07sKw&list=PLzuuYNsE1EZAXYR4FJ75jcJseBmo4KQ9-&index=9)**
 
-### Week 1 — Getting Our Hands Dirty with Python 🐍
+### Step 2 — Read Sutton & Barto 📖
 
-Getting comfortable with the tools we'll use throughout the workshop.
+Read **Chapters 1 and 2** of *Reinforcement Learning: An Introduction* by Sutton and Barto.
 
-- Python fundamentals
-- NumPy for numerical computing
-- Pandas for data manipulation
-- Matplotlib for data visualisation
+| Chapter | Topic |
+| ------- | ----- |
+| Chapter 1 | Introduction to Reinforcement Learning |
+| Chapter 2 | Multi-Armed Bandits |
 
-📂 **[Explore Week 1](./week1/)**
+📘 **[Sutton & Barto, 2nd Edition (PDF)](https://web.stanford.edu/class/psych209/Readings/SuttonBartoIPRLBook2ndEd.pdf)**
 
-### Week 2 — Teaching Machines to Learn 🧠
+### Step 3 — Implement the Algorithms 💻
 
-An introduction to Reinforcement Learning and sequential decision-making.
+Open `work_on_bandits.ipynb` and implement:
 
-- RL fundamentals: agents, environments, states, actions and rewards
-- Exploration vs exploitation
-- Multi-Armed Bandit Problem
-- ε-greedy and Upper Confidence Bound (UCB)
-- Implementing and experimenting with bandit algorithms
+- **Greedy** algorithm: always pick the action that currently looks best.
+- **ε-greedy** algorithm: pick the best-looking action most of the time, but explore a random action with probability ε.
 
-📂 **[Explore Week 2](./week2/)**
+### Step 4 — Experiment and Compare 🔬
 
-### Week 3 — From Slot Machines to Stock Markets 💹
+Run both algorithms and observe how they behave.
 
-Bridging the gap between theoretical RL and financial applications.
+- Which algorithm earns more reward over time?
+- Which one finds the best arm more often?
+- What happens when you change the value of ε?
 
-- Introduction to financial markets and historical price data
-- Working with `yfinance`
-- Returns, volatility and technical indicators
-- Markov Decision Processes
-- Formulating trading problems as RL environments
+Then make the required changes to your code based on what you observe.
 
-📂 **[Explore Week 3](./week3/)**
+## ✅ What to Submit
 
-### Week 4 — Building Our Very Own Trading Agent 🚀
+- Your completed `work_on_bandits.ipynb`, with all cells run so the outputs and plots are visible.
 
-Putting everything together to build and evaluate a trading agent.
+Do your work inside the `week2/` folder.
 
-- Creating a custom trading environment
-- Implementing Tabular Q-Learning
-- Training an agent with Buy, Sell and Hold actions
-- Backtesting on historical data
-- Evaluating on unseen data
-- Comparing against a Buy-and-Hold baseline
+First, bring this week's content into your fork:
 
-📂 **[Explore Week 4](./week4/)**
-
-## 🛠️ Tech Stack
-
-| Technology | Purpose |
-|---|---|
-| Python | Core programming language |
-| NumPy | Numerical computations |
-| Pandas | Data manipulation and analysis |
-| Matplotlib | Data visualisation |
-| yfinance | Historical stock market data |
-| Jupyter Notebook | Interactive experimentation |
-
-## 🚀 Getting Started
-
-Complete this setup before Week 1. Each step has instructions for Windows, macOS, and Linux.
-
-### 1. Install Git
- 
-**Windows:** Download the installer from https://git-scm.com/download/win and accept the default options. Use **Git Bash** or **PowerShell** for the commands below.
- 
-**macOS:**
- 
-```bash
-xcode-select --install
 ```
- 
-Or with Homebrew: `brew install git`
- 
-**Linux (Debian/Ubuntu):**
- 
-```bash
-sudo apt update && sudo apt install git
-```
- 
-On Fedora, use `sudo dnf install git`.
- 
-Check the install and set your identity:
- 
-```bash
-git --version
-git config --global user.name "Your Name"
-git config --global user.email "you@example.com"
-```
- 
-You also need a free GitHub account: https://github.com/signup.
- 
-### 2. Install Python
- 
-Python 3.10 or newer is required.
- 
-**Windows:** Download the installer from https://www.python.org/downloads/. On the first screen, tick **Add python.exe to PATH**, then click **Install Now**.
- 
-**macOS:** Download the installer from https://www.python.org/downloads/macos/, or run `brew install python`.
- 
-**Linux (Debian/Ubuntu):**
- 
-```bash
-sudo apt update && sudo apt install python3 python3-pip python3-venv
-```
- 
-On Fedora, use `sudo dnf install python3 python3-pip`.
- 
-Check the install:
- 
-```bash
-python --version
-```
- 
-On macOS and Linux the command may be `python3`. If so, use `python3` and `pip3` wherever `python` and `pip` appear below.
- 
-### 3. Get the course materials
- 
-Fork this repository with the **Fork** button at the top right of the page, then clone your fork:
- 
-```bash
-git clone https://github.com/<your-username>/<repo-name>.git
-cd <repo-name>
-```
- 
-Add the original repository as `upstream` so you can receive each week's new content:
- 
-```bash
-git remote add upstream https://github.com/arushisboolied/Reinforcement-Learning-in-Trading.git
-```
- 
-If you prefer not to use Git, click **Code → Download ZIP** and extract it. You will need to download the ZIP again each week (this is a hassle isnt it).
- 
-### 4. Create a virtual environment
- 
-A virtual environment keeps this workshop's packages separate from the rest of your system. Run these from the repository folder.
- 
-**Windows (PowerShell):**
- 
-```powershell
-python -m venv venv
-venv\Scripts\Activate.ps1
-```
- 
-If PowerShell blocks the script, run `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` once and try again.
- 
-**Windows (Command Prompt):**
- 
-```bat
-python -m venv venv
-venv\Scripts\activate.bat
-```
- 
-**macOS and Linux:**
- 
-```bash
-python3 -m venv venv
-source venv/bin/activate
-```
- 
-Your prompt starts with `(venv)` when the environment is active. Activate it again each time you open a new terminal.
- 
-### 5. Install the libraries
- 
-With the environment active:
- 
-```bash
-pip install --upgrade pip
-pip install -r requirements.txt
-```
- 
-This installs NumPy, pandas, Matplotlib, yfinance, and Jupyter. To install them manually:
- 
-```bash
-pip install numpy pandas matplotlib yfinance jupyter
-```
- 
-### 6. Start Jupyter
- 
-From the repository folder, with the environment active:
- 
-```bash
-jupyter notebook
-```
- 
-A browser tab opens with your files. Open any `.ipynb` file to begin. Stop the server with `Ctrl + C` in the terminal.
- 
-### 7. Verify your setup
- 
-Run this in a new notebook cell:
- 
-```python
-import sys
-import numpy as np
-import pandas as pd
-import matplotlib.pyplot as plt
-import yfinance as yf
- 
-print("Python:", sys.version.split()[0])
-print("NumPy:", np.__version__)
-print("pandas:", pd.__version__)
- 
-data = yf.download("AAPL", period="1mo", progress=False)
-data["Close"].plot(title="AAPL, last month")
-plt.show()
-```
- 
-If the versions print and a price chart appears, you are ready. The download needs an internet connection.
- 
-### 8. Get new weekly content
- 
-Each week's folder is added to the original repository. Bring it into your fork with:
- 
-```bash
 git pull upstream main
 ```
- 
-Save your own work to your fork with:
- 
-```bash
+
+When you are done, save your work to your fork:
+
+```
 git add .
-git commit -m "Week 1 assignment"
+git commit -m "Week 2 assignment"
 git push origin main
 ```
- 
-Do your work inside the folder for the current week, for example `week1/`.
- 
-### Troubleshooting
- 
-**`python` is not recognized (Windows).** Python was not added to PATH. Rerun the installer, choose **Modify**, and enable the PATH option. Then open a new terminal.
- 
-**`pip` is not recognized.** Use `python -m pip install ...` instead.
- 
-**`python` does nothing or runs Python 2 (macOS, Linux).** Use `python3` and `pip3`.
- 
-**`jupyter` is not recognized, or a notebook cannot import a package.** The virtual environment is not active. Close Jupyter, activate the environment (step 4), and start Jupyter again.
- 
-**yfinance returns an empty table or an error.** Check your internet connection, then upgrade it with `pip install --upgrade yfinance`. Data requests are sometimes rate limited, so wait a minute and retry.
- 
-**`git pull upstream main` reports a conflict.** You edited a file that was also changed upstream. Copy your version somewhere safe, run `git checkout -- <file>` to reset it, and pull again.
- 
-If you are still stuck, dm us or message in the group about the issue :)
- 
 
-## 📊 The Final Showdown
+## 💡 Tips
 
-At the end of the workshop, we'll put our agent to the test against a Buy-and-Hold strategy.
+- Read the chapters before touching the code. The notebook will make much more sense.
+- Run your experiments many times and average the results. A single run can be misleading because bandits are random.
+- Plot your results. A graph of average reward over time shows the difference between the algorithms instantly.
+- Stuck? Message in the group or DM your mentor. We're happy to help :)
 
-We'll explore metrics such as:
 
-- **Cumulative Returns:** How much did our portfolio grow?
-- **Sharpe Ratio:** How good were the returns relative to the risk taken?
-- **Maximum Drawdown:** How bad was the worst peak-to-trough decline?
-- **Transaction Costs:** How much do trading fees eat into our profits?
-
-The goal isn't just to build an agent that makes money in a simulation, but to understand how well it learns, where it succeeds, and where it fails.
-
-## 📚 Learning Resources
-
-- [Reinforcement Learning: An Introduction — Sutton & Barto](http://incompleteideas.net/book/the-book-2nd.html)
-- [NumPy Documentation](https://numpy.org/doc/)
-- [Pandas Documentation](https://pandas.pydata.org/docs/)
-- [Matplotlib Documentation](https://matplotlib.org/stable/)
-- [yfinance Documentation](https://ranaroussi.github.io/yfinance/)
-
-## ⚠️ Disclaimer
-
-This is an educational project intended to explore Reinforcement Learning and its applications in financial markets. Historical performance does not guarantee future results, and the trading agent is not intended for real-money trading.
-
-After all, beating the market is a lot harder than beating a classroom example!
-
----
-
-**Happy Learning, Happy Trading! 📈🤖**
+**Good Luck! 🚀**
